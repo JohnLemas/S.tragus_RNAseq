@@ -1,0 +1,66 @@
+#!/bin/bash --login
+#SBATCH --job-name=star_index
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=64G
+#SBATCH --time=04:00:00
+#SBATCH --output=/mnt/scratch/lemasjoh/S.tragus/logs/%x_%j.out
+#SBATCH --error=/mnt/scratch/lemasjoh/S.tragus/logs/%x_%j.err
+
+# Build the STAR genome index once, using the prep outputs:
+#   genome FASTA + mRNA GTF (--sjdbGTFfile) + intron junction list (--sjdbFileChrStartEnd)
+# Run this BEFORE star_align.sb.
+
+set -euo pipefail
+export LC_ALL=C
+SCRIPT_VERSION="2026-11-22-r1"
+
+# ---------------- user settings ----------------
+BASE=/mnt/scratch/lemasjoh/S.tragus
+SPEC=SalTr                                   # <-- must match SPEC used in prep_rnaseq_inputs.sb
+IN=$BASE/01_inputs
+GENOME_FA=$IN/${SPEC}.genome.fa
+MRNA_GTF=$IN/${SPEC}_mRNA.gtf
+SJ_FILE=$IN/${SPEC}.introns.sjdb.tsv
+INDEX_DIR=$IN/star_index_${SPEC}
+READ_LEN=150                                 # <-- trimmed read length; sjdbOverhang = READ_LEN - 1
+# -----------------------------------------------
+
+module load STAR
+
+for f in "$GENOME_FA" "$MRNA_GTF" "$SJ_FILE"; do
+    [ -s "$f" ] || { echo "ERROR: missing input $f" >&2; exit 1; }
+done
+mkdir -p "$INDEX_DIR"
+
+# STAR's recommended --genomeSAindexNbases = min(14, log2(genome bp)/2 - 1); too high wastes RAM on small genomes
+GBP=$(awk '!/^>/{n+=length($0)} END{print n}' "$GENOME_FA")
+SA_N=$(awk -v g="$GBP" 'BEGIN{ x=int(log(g)/log(2)/2 - 1); if (x>14) x=14; if (x<4) x=4; print x }')
+echo "[$(date)] script version $SCRIPT_VERSION | genome bp=$GBP | genomeSAindexNbases=$SA_N | sjdbOverhang=$((READ_LEN-1))"
+
+STAR --runMode genomeGenerate \
+     --runThreadN "${SLURM_CPUS_PER_TASK:-8}" \
+     --genomeDir "$INDEX_DIR" \
+     --genomeFastaFiles "$GENOME_FA" \
+     --sjdbGTFfile "$MRNA_GTF" \
+     --sjdbFileChrStartEnd "$SJ_FILE" \
+     --sjdbOverhang $((READ_LEN-1)) \
+     --genomeSAindexNbases "$SA_N" \
+     --outFileNamePrefix "$INDEX_DIR/"
+
+# ---------- Intron limits from the junctions STAR actually put in the index ----------
+# sjdbList.out.tab = GTF junctions + the extra junction file, deduplicated. Limit = 99.99th percentile
+# length rounded UP to the next 1000 bp; star_align.sb reads INTRON_LIMIT from this file.
+INTRON_LIMITS=$INDEX_DIR/intron_limits.txt
+[ -s "$INDEX_DIR/sjdbList.out.tab" ] || { echo "ERROR: no sjdbList.out.tab in $INDEX_DIR" >&2; exit 1; }
+awk '{print $3-$2+1}' "$INDEX_DIR/sjdbList.out.tab" | sort -n | awk '
+  function q(p,   i){i=int(NR*p); if(i<1) i=1; return a[i]}
+  {a[NR]=$1}
+  END{
+    p9999=q(0.9999); lim=(int(p9999/1000)+1)*1000
+    for(i=1;i<=NR;i++) if(a[i]>lim) over++
+    printf "N_JUNC=%d\nINTRON_P999=%d\nINTRON_P9999=%d\nINTRON_MAX_ANNOT=%d\nINTRON_LIMIT=%d\nN_JUNC_ABOVE_LIMIT=%d\n", NR, q(0.999), p9999, a[NR], lim, over+0
+  }' > "$INTRON_LIMITS"
+echo "--- intron limits ($INTRON_LIMITS) ---"; cat "$INTRON_LIMITS"
+
+echo "--- index files ---"; ls -lh "$INDEX_DIR"
+echo "[$(date)] done (script version $SCRIPT_VERSION)"

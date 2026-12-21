@@ -1,0 +1,91 @@
+#!/bin/bash --login
+#SBATCH --job-name=featurecounts
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=16G
+#SBATCH --time=02:00:00
+#SBATCH --output=/mnt/scratch/lemasjoh/S.tragus/logs/%x_%j.out
+#SBATCH --error=/mnt/scratch/lemasjoh/S.tragus/logs/%x_%j.err
+
+# Gene-level counting of all STAR BAMs with featureCounts, in two runs:
+#   unique : only uniquely mapping read pairs (NH=1); the featureCounts default
+#   multi  : multimapping pairs included, each split fractionally across its locations (-M --fraction)
+# Input annotation: exon-level SAF from prep_rnaseq_inputs.sb (rows sharing a GeneID are collapsed to one gene).
+# Data are unstranded, so -s 0.
+
+set -euo pipefail
+export LC_ALL=C
+SCRIPT_VERSION="2026-11-22-r1"
+
+# ---------------- user settings ----------------
+BASE=/mnt/scratch/lemasjoh/S.tragus
+SPEC=SalTr                                   # <-- must match prep_rnaseq_inputs.sb
+META=$BASE/01_inputs/SalTr_metadata.txt
+SAF=$BASE/01_inputs/${SPEC}_mRNA_exons.saf
+GTF=$BASE/01_inputs/${SPEC}_mRNA.gtf         # only used to check gene IDs match the SAF
+BAM_DIR=$BASE/03_outputs/02_star
+OUT=$BASE/03_outputs/03_featurecounts
+STRAND=0                                     # 0 = unstranded (infer_experiment.py gave ~52/48)
+THREADS=${SLURM_CPUS_PER_TASK:-8}
+# -----------------------------------------------
+
+ml purge
+module load Subread
+
+mkdir -p "$OUT"
+[ -s "$SAF" ] || { echo "ERROR: SAF not found: $SAF" >&2; exit 1; }
+echo "[$(date)] script version $SCRIPT_VERSION | strand=$STRAND | threads=$THREADS"
+
+# BAM list in metadata order (column 3 = sample name), checking that every BAM exists
+BAMS=()
+while IFS=$'\t' read -r _ _ SAMPLE _; do
+    SAMPLE=${SAMPLE%$'\r'}
+    [ -n "$SAMPLE" ] || continue
+    B=$BAM_DIR/${SAMPLE}.Aligned.sortedByCoord.out.bam
+    [ -s "$B" ] || { echo "ERROR: missing BAM $B" >&2; exit 1; }
+    BAMS+=("$B")
+done < "$META"
+echo "BAMs: ${#BAMS[@]}"
+
+# gene IDs in the SAF must match the GTF used for the STAR index
+if [ -s "$GTF" ]; then
+    ID_DIFF=$(comm -3 <(tail -n +2 "$SAF" | cut -f1 | sort -u) \
+                      <(grep -v '^#' "$GTF" | grep -o 'gene_id "[^"]*"' | cut -d'"' -f2 | sort -u) | wc -l || true)
+    echo "gene IDs differing between SAF and mRNA GTF: $ID_DIFF"
+    [ "$ID_DIFF" -eq 0 ] || echo "WARNING: gene IDs differ between SAF and GTF" >&2
+fi
+
+# strip the BAM path/suffix from featureCounts column headers and drop its comment line
+clean_matrix () {
+    awk -F'\t' -v OFS='\t' 'NR==1{next}
+         NR==2{ for (i=7;i<=NF;i++) { sub(/^.*\//,"",$i); sub(/\.Aligned\.sortedByCoord\.out\.bam$/,"",$i) } }
+         { print }' "$1" > "$2"
+}
+
+# ---------- Run 1: unique only ----------
+echo "[$(date)] run 1/2: unique"
+featureCounts -T "$THREADS" -p --countReadPairs -s "$STRAND" \
+    -F SAF -a "$SAF" \
+    -o "$OUT/${SPEC}.counts_unique.raw.txt" "${BAMS[@]}"
+clean_matrix "$OUT/${SPEC}.counts_unique.raw.txt" "$OUT/${SPEC}.counts_unique.txt"
+
+# ---------- Run 2: multimapping included, fractional ----------
+echo "[$(date)] run 2/2: multimapping (-M --fraction)"
+featureCounts -T "$THREADS" -p --countReadPairs -s "$STRAND" \
+    -M --fraction \
+    -F SAF -a "$SAF" \
+    -o "$OUT/${SPEC}.counts_multi_fraction.raw.txt" "${BAMS[@]}"
+clean_matrix "$OUT/${SPEC}.counts_multi_fraction.raw.txt" "$OUT/${SPEC}.counts_multi_fraction.txt"
+
+# ---------- Summary ----------
+echo "--- genes counted ---"
+for f in "$OUT/${SPEC}.counts_unique.txt" "$OUT/${SPEC}.counts_multi_fraction.txt"; do
+    echo "$(basename "$f"): $(($(wc -l < "$f") - 1)) genes x $(($(head -n1 "$f" | awk -F'\t' '{print NF-6}'))) samples"
+done
+echo "--- assigned read pairs per sample (unique | multi) ---"
+paste <(awk -F'\t' 'NR==1{for(i=2;i<=NF;i++) n[i]=$i; next} $1=="Assigned"{for(i=2;i<=NF;i++) print n[i] "\t" $i}' "$OUT/${SPEC}.counts_unique.raw.txt.summary") \
+      <(awk -F'\t' '$1=="Assigned"{for(i=2;i<=NF;i++) print $i}' "$OUT/${SPEC}.counts_multi_fraction.raw.txt.summary") \
+      | sed 's#[^\t]*/##; s/\.Aligned\.sortedByCoord\.out\.bam//'
+
+echo "--- deliverables in $OUT ---"
+ls -lh "$OUT"
+echo "[$(date)] done (script version $SCRIPT_VERSION)"

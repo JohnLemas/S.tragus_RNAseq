@@ -1,0 +1,87 @@
+#!/bin/bash --login
+#SBATCH --job-name=star_align
+#SBATCH --array=1-36
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=48G
+#SBATCH --time=04:00:00
+#SBATCH --output=/mnt/scratch/lemasjoh/S.tragus/logs/%x_%A_%a.out
+#SBATCH --error=/mnt/scratch/lemasjoh/S.tragus/logs/%x_%A_%a.err
+
+# Align fastp-trimmed paired-end reads with STAR, one array task per row of the metadata file.
+# Needs the index from star_index.sb. Output: coordinate-sorted, indexed BAM per sample.
+
+set -euo pipefail
+export LC_ALL=C
+SCRIPT_VERSION="2026-11-22-r1"
+
+# ---------------- user settings ----------------
+BASE=/mnt/scratch/lemasjoh/S.tragus
+SPEC=SalTr                                   # <-- must match star_index.sb
+META=$BASE/01_inputs/SalTr_metadata.txt
+INDEX_DIR=$BASE/01_inputs/star_index_${SPEC}
+TRIM_DIR=$BASE/03_outputs/01_fastp
+OUT=$BASE/03_outputs/02_star
+INTRON_FILE=$INDEX_DIR/intron_limits.txt     # written by star_index.sb; supplies INTRON_LIMIT
+THREADS=${SLURM_CPUS_PER_TASK:-8}
+# -----------------------------------------------
+
+module load STAR
+module load SAMtools
+
+mkdir -p "$OUT"
+
+LINE=$(sed -n "${SLURM_ARRAY_TASK_ID}p" "$META")
+[ -n "$LINE" ] || { echo "ERROR: no line ${SLURM_ARRAY_TASK_ID} in $META" >&2; exit 1; }
+SAMPLE=$(echo "$LINE" | cut -f3)
+
+R1=$TRIM_DIR/${SAMPLE}_1.trim.fq.gz
+R2=$TRIM_DIR/${SAMPLE}_2.trim.fq.gz
+[ -s "$R1" ] && [ -s "$R2" ] || { echo "ERROR: trimmed reads not found for $SAMPLE ($R1 / $R2)" >&2; exit 1; }
+[ -s "$INDEX_DIR/SA" ] || { echo "ERROR: STAR index not found in $INDEX_DIR (run star_index.sb first)" >&2; exit 1; }
+
+[ -s "$INTRON_FILE" ] || { echo "ERROR: missing $INTRON_FILE (rerun star_index.sb)" >&2; exit 1; }
+INTRON_MAX=$(awk -F= '$1=="INTRON_LIMIT"{print $2}' "$INTRON_FILE")
+if ! [[ "$INTRON_MAX" =~ ^[0-9]+$ ]] || [ "$INTRON_MAX" -lt 1000 ]; then
+    echo "ERROR: bad INTRON_LIMIT '${INTRON_MAX}' in $INTRON_FILE" >&2; exit 1
+fi
+echo "Using intron limit: $INTRON_MAX"
+
+PREFIX=$OUT/${SAMPLE}.
+BAM=${PREFIX}Aligned.sortedByCoord.out.bam
+echo "[$(date)] script version $SCRIPT_VERSION | task ${SLURM_ARRAY_TASK_ID} | sample=$SAMPLE"
+
+# Log.final.out is written at the end of a successful run, so it marks completion for reruns
+if [ -s "$BAM" ] && [ -s "${PREFIX}Log.final.out" ] && [ -s "${BAM}.bai" ]; then
+    echo "outputs already exist for $SAMPLE; skipping"
+    exit 0
+fi
+
+# STAR requires its temp dir not to exist
+TMPDIR_STAR=$OUT/_tmp_${SAMPLE}
+rm -rf "$TMPDIR_STAR"
+
+STAR --runThreadN "$THREADS" \
+     --genomeDir "$INDEX_DIR" \
+     --readFilesIn "$R1" "$R2" \
+     --readFilesCommand zcat \
+     --outFileNamePrefix "$PREFIX" \
+     --outTmpDir "$TMPDIR_STAR" \
+     --outSAMtype BAM SortedByCoordinate \
+     --outSAMattributes NH HI AS nM NM MD \
+     --outSAMattrRGline ID:"$SAMPLE" SM:"$SAMPLE" PL:ILLUMINA \
+     --outFilterType BySJout \
+     --outFilterMultimapNmax 20 \
+     --alignSJoverhangMin 8 \
+     --alignSJDBoverhangMin 1 \
+     --outFilterMismatchNoverReadLmax 0.04 \
+     --alignIntronMin 20 \
+     --alignIntronMax "$INTRON_MAX" \
+     --alignMatesGapMax "$INTRON_MAX" \
+     --limitBAMsortRAM 30000000000
+
+samtools index -@ "$THREADS" "$BAM"
+rm -rf "$TMPDIR_STAR"
+
+echo "--- mapping summary: $SAMPLE ---"
+grep -E "Number of input reads|Uniquely mapped reads (number|%)|% of reads mapped to multiple loci|% of reads unmapped" "${PREFIX}Log.final.out"
+echo "[$(date)] done $SAMPLE (script version $SCRIPT_VERSION)"

@@ -1,0 +1,76 @@
+#!/bin/bash --login
+#SBATCH --job-name=fastp
+#SBATCH --array=1-36
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=8G
+#SBATCH --time=02:00:00
+#SBATCH --output=/mnt/scratch/lemasjoh/S.tragus/logs/fastp/%x_%a.out
+#SBATCH --error=/mnt/scratch/lemasjoh/S.tragus/logs/fastp/%x_%a.err
+
+# Trim paired-end Illumina RNA-seq reads with fastp, one array task per row of the metadata file.
+# Metadata columns used: 1 = R1 file, 2 = R2 file, 3 = sample name (used for all output names).
+# Note: the logs directory must exist before sbatch (mkdir -p /mnt/scratch/lemasjoh/S.tragus/logs).
+
+set -euo pipefail
+export LC_ALL=C
+SCRIPT_VERSION="2026-11-22-r1"
+
+# ---------------- user settings ----------------
+BASE=/mnt/scratch/lemasjoh/S.tragus
+META=$BASE/01_inputs/SalTr_metadata.txt
+RAW_DIR=$BASE/01_inputs/raw_fastq            # <-- edit if raw_fastq lives elsewhere
+OUT=$BASE/03_outputs/01_fastp
+MIN_LEN=36                   # discard reads shorter than this after trimming
+MIN_Q=20                     # base counts as qualified at or above this Phred score
+THREADS=${SLURM_CPUS_PER_TASK:-4}
+# -----------------------------------------------
+
+ml purge
+ml load Miniforge3
+conda activate fastp
+
+mkdir -p "$OUT"
+
+# pick this task's row
+LINE=$(sed -n "${SLURM_ARRAY_TASK_ID}p" "$META")
+[ -n "$LINE" ] || { echo "ERROR: no line ${SLURM_ARRAY_TASK_ID} in $META" >&2; exit 1; }
+R1_NAME=$(echo "$LINE" | cut -f1)
+R2_NAME=$(echo "$LINE" | cut -f2)
+SAMPLE=$(echo "$LINE" | cut -f3)
+
+# metadata lists .fq but the files on disk are .fq.gz
+[ -f "$RAW_DIR/$R1_NAME" ] && R1_IN=$RAW_DIR/$R1_NAME || R1_IN=$RAW_DIR/${R1_NAME}.gz
+[ -f "$RAW_DIR/$R2_NAME" ] && R2_IN=$RAW_DIR/$R2_NAME || R2_IN=$RAW_DIR/${R2_NAME}.gz
+[ -f "$R1_IN" ] && [ -f "$R2_IN" ] || { echo "ERROR: input reads not found for $SAMPLE ($R1_IN / $R2_IN)" >&2; exit 1; }
+
+R1_OUT=$OUT/${SAMPLE}_1.trim.fq.gz
+R2_OUT=$OUT/${SAMPLE}_2.trim.fq.gz
+JSON=$OUT/${SAMPLE}.fastp.json
+HTML=$OUT/${SAMPLE}.fastp.html
+
+echo "[$(date)] script version $SCRIPT_VERSION | task ${SLURM_ARRAY_TASK_ID} | sample=$SAMPLE"
+echo "R1: $R1_IN"; echo "R2: $R2_IN"
+
+# fastp writes the JSON last, so it doubles as a completion marker for reruns
+if [ -s "$JSON" ] && [ -s "$R1_OUT" ] && [ -s "$R2_OUT" ]; then
+    echo "outputs already exist for $SAMPLE; skipping"
+    exit 0
+fi
+
+fastp \
+    --in1 "$R1_IN" --in2 "$R2_IN" \
+    --out1 "$R1_OUT" --out2 "$R2_OUT" \
+    --detect_adapter_for_pe \
+    --qualified_quality_phred "$MIN_Q" \
+    --length_required "$MIN_LEN" \
+    --thread "$THREADS" \
+    --json "$JSON" --html "$HTML" \
+    --report_title "$SAMPLE"
+
+# quick integrity check: R1 and R2 must have the same number of reads
+N1=$(zcat "$R1_OUT" | awk 'END{print NR/4}')
+N2=$(zcat "$R2_OUT" | awk 'END{print NR/4}')
+echo "trimmed read pairs: R1=$N1 R2=$N2"
+[ "$N1" -eq "$N2" ] || { echo "ERROR: R1/R2 read counts differ for $SAMPLE" >&2; exit 1; }
+
+echo "[$(date)] done $SAMPLE (script version $SCRIPT_VERSION)"
