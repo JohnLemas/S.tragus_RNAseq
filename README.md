@@ -1,0 +1,2 @@
+# Salt and cold stress response in the allotetrapoid weed *Salsola tragus*
+This project investigates transcriptome response to cold and salt stress in the resilient tumbleweed *S. tragus* using DESeq2 and WGCNA.
