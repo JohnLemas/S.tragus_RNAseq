@@ -1,0 +1,54 @@
+[Sun Nov 22 23:34:35 EST 2026] script version 2026-11-22-r1 | strand=0 | threads=8
+BAMs: 36
+gene IDs differing between SAF and mRNA GTF: 0
+[Sun Nov 22 23:34:36 EST 2026] run 1/2: unique
+[Sun Nov 22 23:47:18 EST 2026] run 2/2: multimapping (-M --fraction)
+--- genes counted ---
+SalTr.counts_unique.txt: 41621 genes x 36 samples
+SalTr.counts_multi_fraction.txt: 41621 genes x 36 samples
+--- assigned read pairs per sample (unique | multi) ---
+Ct_sh_R1_0	19442984	24694855
+Ct_sh_R2_0	23921050	31086625
+Ct_sh_R3_0	15779284	20237336
+Ct_rt_R1_0	19682471	23633260
+Ct_rt_R2_0	19000673	23118937
+Ct_rt_R3_0	16644224	20105998
+St_sh_R1_3	18824101	23398105
+St_sh_R2_3	17862773	22197899
+St_sh_R3_3	17351194	20665194
+St_rt_R1_3	28535153	34268043
+St_rt_R2_3	15074917	17309405
+St_rt_R3_3	16073788	18665449
+Cd_sh_R1_6	31109500	47359200
+Cd_sh_R2_6	26485351	30829684
+Cd_sh_R3_6	22564385	28180542
+Cd_rt_R1_6	16422239	19378564
+Cd_rt_R2_6	17489800	21408748
+Cd_rt_R3_6	15110069	17787639
+St_sh_R1_8	17739502	22529529
+St_sh_R2_8	23818104	30725586
+St_sh_R3_8	20282166	25912002
+St_rt_R1_8	23938744	29420339
+St_rt_R2_8	25088049	30494244
+St_rt_R3_8	18449557	22257763
+Cd_sh_R1_24	22127982	27134489
+Cd_sh_R2_24	36784875	46752595
+Cd_sh_R3_24	25232462	30525249
+Cd_rt_R1_24	17413162	21625631
+Cd_rt_R2_24	20942580	25460765
+Cd_rt_R3_24	24766567	29737824
+St_sh_R1_24	29902400	37767126
+St_sh_R2_24	30135128	37458893
+St_sh_R3_24	19440510	23779808
+St_rt_R1_24	29995616	37412716
+St_rt_R2_24	24905449	30368838
+St_rt_R3_24	22168687	26716864
+--- deliverables in /mnt/scratch/lemasjoh/S.tragus/03_outputs/03_featurecounts ---
+total 24M
+-rw-r----- 1 lemasjoh Weed_lab  13M Nov 23 00:00 SalTr.counts_multi_fraction.raw.txt
+-rw-r----- 1 lemasjoh Weed_lab 5.1K Nov 23 00:00 SalTr.counts_multi_fraction.raw.txt.summary
+-rw-r----- 1 lemasjoh Weed_lab  13M Nov 23 00:00 SalTr.counts_multi_fraction.txt
+-rw-r----- 1 lemasjoh Weed_lab  12M Nov 22 23:47 SalTr.counts_unique.raw.txt
+-rw-r----- 1 lemasjoh Weed_lab 5.4K Nov 22 23:47 SalTr.counts_unique.raw.txt.summary
+-rw-r----- 1 lemasjoh Weed_lab  12M Nov 22 23:47 SalTr.counts_unique.txt
+[Mon Nov 23 00:00:08 EST 2026] done (script version 2026-11-22-r1)

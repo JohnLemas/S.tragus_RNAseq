@@ -1,0 +1,54 @@
+Detecting adapter sequence for read1...
+>Illumina TruSeq Adapter Read 1
+AGATCGGAAGAGCACACGTCTGAACTCCAGTCA
+
+Detecting adapter sequence for read2...
+>Illumina TruSeq Adapter Read 2
+AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT
+
+Read1 before filtering:
+total reads: 22766418
+total bases: 3414962700
+Q20 bases: 3343291976(97.9013%)
+Q30 bases: 3215038532(94.1456%)
+Q40 bases: 0(0%)
+
+Read2 before filtering:
+total reads: 22766418
+total bases: 3414962700
+Q20 bases: 3325827997(97.3899%)
+Q30 bases: 3161627146(92.5816%)
+Q40 bases: 0(0%)
+
+Read1 after filtering:
+total reads: 22613240
+total bases: 3379819795
+Q20 bases: 3315340265(98.0922%)
+Q30 bases: 3190381675(94.395%)
+Q40 bases: 0(0%)
+
+Read2 after filtering:
+total reads: 22613240
+total bases: 3379814973
+Q20 bases: 3299783241(97.6321%)
+Q30 bases: 3139411898(92.8871%)
+Q40 bases: 0(0%)
+
+Filtering result:
+reads passed filter: 45226480
+reads failed due to low quality: 296368
+reads failed due to too many N: 1874
+reads failed due to too short: 8062
+reads failed due to adapter dimer: 52
+reads with adapter trimmed: 802140
+bases trimmed due to adapters: 24701259
+
+Duplication rate: 14.9247%
+
+Insert size peak (evaluated by paired-end reads): 269
+
+JSON report: /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/St_sh_R2_3.fastp.json
+HTML report: /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/St_sh_R2_3.fastp.html
+
+fastp --in1 /mnt/scratch/lemasjoh/S.tragus/01_inputs/raw_fastq/St_sh_R2_3_1.fq.gz --in2 /mnt/scratch/lemasjoh/S.tragus/01_inputs/raw_fastq/St_sh_R2_3_2.fq.gz --out1 /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/St_sh_R2_3_1.trim.fq.gz --out2 /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/St_sh_R2_3_2.trim.fq.gz --detect_adapter_for_pe --qualified_quality_phred 20 --length_required 36 --thread 4 --json /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/St_sh_R2_3.fastp.json --html /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/St_sh_R2_3.fastp.html --report_title St_sh_R2_3 
+fastp v1.3.3, time used: 209 seconds

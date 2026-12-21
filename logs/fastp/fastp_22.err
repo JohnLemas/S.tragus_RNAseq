@@ -1,0 +1,54 @@
+Detecting adapter sequence for read1...
+>Illumina TruSeq Adapter Read 1
+AGATCGGAAGAGCACACGTCTGAACTCCAGTCA
+
+Detecting adapter sequence for read2...
+>Illumina TruSeq Adapter Read 2
+AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT
+
+Read1 before filtering:
+total reads: 32512502
+total bases: 4876875300
+Q20 bases: 4775883641(97.9292%)
+Q30 bases: 4601252869(94.3484%)
+Q40 bases: 0(0%)
+
+Read2 before filtering:
+total reads: 32512502
+total bases: 4876875300
+Q20 bases: 4744865857(97.2932%)
+Q30 bases: 4511860672(92.5154%)
+Q40 bases: 0(0%)
+
+Read1 after filtering:
+total reads: 32221030
+total bases: 4813226437
+Q20 bases: 4725468852(98.1767%)
+Q30 bases: 4556456216(94.6653%)
+Q40 bases: 0(0%)
+
+Read2 after filtering:
+total reads: 32221030
+total bases: 4813254336
+Q20 bases: 4697443765(97.5939%)
+Q30 bases: 4470969788(92.8887%)
+Q40 bases: 0(0%)
+
+Filtering result:
+reads passed filter: 64442060
+reads failed due to low quality: 566034
+reads failed due to too many N: 4444
+reads failed due to too short: 12224
+reads failed due to adapter dimer: 242
+reads with adapter trimmed: 1260344
+bases trimmed due to adapters: 40103560
+
+Duplication rate: 17.507%
+
+Insert size peak (evaluated by paired-end reads): 269
+
+JSON report: /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/St_rt_R1_8.fastp.json
+HTML report: /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/St_rt_R1_8.fastp.html
+
+fastp --in1 /mnt/scratch/lemasjoh/S.tragus/01_inputs/raw_fastq/St_rt_R1_8_1.fq.gz --in2 /mnt/scratch/lemasjoh/S.tragus/01_inputs/raw_fastq/St_rt_R1_8_2.fq.gz --out1 /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/St_rt_R1_8_1.trim.fq.gz --out2 /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/St_rt_R1_8_2.trim.fq.gz --detect_adapter_for_pe --qualified_quality_phred 20 --length_required 36 --thread 4 --json /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/St_rt_R1_8.fastp.json --html /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/St_rt_R1_8.fastp.html --report_title St_rt_R1_8 
+fastp v1.3.3, time used: 324 seconds

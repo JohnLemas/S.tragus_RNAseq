@@ -1,0 +1,54 @@
+Detecting adapter sequence for read1...
+>Illumina TruSeq Adapter Read 1
+AGATCGGAAGAGCACACGTCTGAACTCCAGTCA
+
+Detecting adapter sequence for read2...
+>Illumina TruSeq Adapter Read 2
+AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT
+
+Read1 before filtering:
+total reads: 34705054
+total bases: 5205758100
+Q20 bases: 5101400363(97.9953%)
+Q30 bases: 4918058658(94.4734%)
+Q40 bases: 0(0%)
+
+Read2 before filtering:
+total reads: 34705054
+total bases: 5205758100
+Q20 bases: 5086400285(97.7072%)
+Q30 bases: 4864656885(93.4476%)
+Q40 bases: 0(0%)
+
+Read1 after filtering:
+total reads: 34439601
+total bases: 5147394534
+Q20 bases: 5055268679(98.2102%)
+Q30 bases: 4876916926(94.7453%)
+Q40 bases: 0(0%)
+
+Read2 after filtering:
+total reads: 34439601
+total bases: 5147423013
+Q20 bases: 5042408004(97.9599%)
+Q30 bases: 4826503666(93.7654%)
+Q40 bases: 0(0%)
+
+Filtering result:
+reads passed filter: 68879202
+reads failed due to low quality: 513274
+reads failed due to too many N: 4980
+reads failed due to too short: 12378
+reads failed due to adapter dimer: 274
+reads with adapter trimmed: 1239158
+bases trimmed due to adapters: 37293584
+
+Duplication rate: 18.6548%
+
+Insert size peak (evaluated by paired-end reads): 269
+
+JSON report: /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/St_rt_R2_24.fastp.json
+HTML report: /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/St_rt_R2_24.fastp.html
+
+fastp --in1 /mnt/scratch/lemasjoh/S.tragus/01_inputs/raw_fastq/St_rt_R2_24_1.fq.gz --in2 /mnt/scratch/lemasjoh/S.tragus/01_inputs/raw_fastq/St_rt_R2_24_2.fq.gz --out1 /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/St_rt_R2_24_1.trim.fq.gz --out2 /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/St_rt_R2_24_2.trim.fq.gz --detect_adapter_for_pe --qualified_quality_phred 20 --length_required 36 --thread 4 --json /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/St_rt_R2_24.fastp.json --html /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/St_rt_R2_24.fastp.html --report_title St_rt_R2_24 
+fastp v1.3.3, time used: 324 seconds

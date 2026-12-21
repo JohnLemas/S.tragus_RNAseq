@@ -1,0 +1,54 @@
+Detecting adapter sequence for read1...
+>Illumina TruSeq Adapter Read 1
+AGATCGGAAGAGCACACGTCTGAACTCCAGTCA
+
+Detecting adapter sequence for read2...
+>Illumina TruSeq Adapter Read 2
+AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT
+
+Read1 before filtering:
+total reads: 30075060
+total bases: 4511259000
+Q20 bases: 4417951539(97.9317%)
+Q30 bases: 4254892539(94.3172%)
+Q40 bases: 0(0%)
+
+Read2 before filtering:
+total reads: 30075060
+total bases: 4511259000
+Q20 bases: 4404900598(97.6424%)
+Q30 bases: 4210568255(93.3347%)
+Q40 bases: 0(0%)
+
+Read1 after filtering:
+total reads: 29833306
+total bases: 4452767738
+Q20 bases: 4370651000(98.1558%)
+Q30 bases: 4212497603(94.604%)
+Q40 bases: 0(0%)
+
+Read2 after filtering:
+total reads: 29833306
+total bases: 4452778976
+Q20 bases: 4359630950(97.9081%)
+Q30 bases: 4170801276(93.6674%)
+Q40 bases: 0(0%)
+
+Filtering result:
+reads passed filter: 59666612
+reads failed due to low quality: 467830
+reads failed due to too many N: 4102
+reads failed due to too short: 11378
+reads failed due to adapter dimer: 198
+reads with adapter trimmed: 1544680
+bases trimmed due to adapters: 44589424
+
+Duplication rate: 15.8388%
+
+Insert size peak (evaluated by paired-end reads): 269
+
+JSON report: /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/Cd_rt_R2_24.fastp.json
+HTML report: /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/Cd_rt_R2_24.fastp.html
+
+fastp --in1 /mnt/scratch/lemasjoh/S.tragus/01_inputs/raw_fastq/Cd_rt_R2_24_1.fq.gz --in2 /mnt/scratch/lemasjoh/S.tragus/01_inputs/raw_fastq/Cd_rt_R2_24_2.fq.gz --out1 /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/Cd_rt_R2_24_1.trim.fq.gz --out2 /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/Cd_rt_R2_24_2.trim.fq.gz --detect_adapter_for_pe --qualified_quality_phred 20 --length_required 36 --thread 4 --json /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/Cd_rt_R2_24.fastp.json --html /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/Cd_rt_R2_24.fastp.html --report_title Cd_rt_R2_24 
+fastp v1.3.3, time used: 294 seconds

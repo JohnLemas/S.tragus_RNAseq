@@ -1,0 +1,54 @@
+Detecting adapter sequence for read1...
+>Illumina TruSeq Adapter Read 1
+AGATCGGAAGAGCACACGTCTGAACTCCAGTCA
+
+Detecting adapter sequence for read2...
+>Illumina TruSeq Adapter Read 2
+AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT
+
+Read1 before filtering:
+total reads: 28810039
+total bases: 4321505850
+Q20 bases: 4242069586(98.1618%)
+Q30 bases: 4086860213(94.5703%)
+Q40 bases: 0(0%)
+
+Read2 before filtering:
+total reads: 28810039
+total bases: 4321505850
+Q20 bases: 4202656567(97.2498%)
+Q30 bases: 3975895986(92.0026%)
+Q40 bases: 0(0%)
+
+Read1 after filtering:
+total reads: 28629040
+total bases: 4280913276
+Q20 bases: 4208920747(98.3183%)
+Q30 bases: 4057382675(94.7784%)
+Q40 bases: 0(0%)
+
+Read2 after filtering:
+total reads: 28629040
+total bases: 4280902657
+Q20 bases: 4172769821(97.4741%)
+Q30 bases: 3950427626(92.2802%)
+Q40 bases: 0(0%)
+
+Filtering result:
+reads passed filter: 57258080
+reads failed due to low quality: 348310
+reads failed due to too many N: 6508
+reads failed due to too short: 7112
+reads failed due to adapter dimer: 68
+reads with adapter trimmed: 922188
+bases trimmed due to adapters: 27034339
+
+Duplication rate: 18.2373%
+
+Insert size peak (evaluated by paired-end reads): 269
+
+JSON report: /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/Cd_sh_R3_6.fastp.json
+HTML report: /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/Cd_sh_R3_6.fastp.html
+
+fastp --in1 /mnt/scratch/lemasjoh/S.tragus/01_inputs/raw_fastq/Cd_sh_R3_6_1.fq.gz --in2 /mnt/scratch/lemasjoh/S.tragus/01_inputs/raw_fastq/Cd_sh_R3_6_2.fq.gz --out1 /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/Cd_sh_R3_6_1.trim.fq.gz --out2 /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/Cd_sh_R3_6_2.trim.fq.gz --detect_adapter_for_pe --qualified_quality_phred 20 --length_required 36 --thread 4 --json /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/Cd_sh_R3_6.fastp.json --html /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/Cd_sh_R3_6.fastp.html --report_title Cd_sh_R3_6 
+fastp v1.3.3, time used: 273 seconds

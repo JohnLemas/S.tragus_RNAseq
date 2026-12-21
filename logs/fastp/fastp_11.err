@@ -1,0 +1,54 @@
+Detecting adapter sequence for read1...
+>Illumina TruSeq Adapter Read 1
+AGATCGGAAGAGCACACGTCTGAACTCCAGTCA
+
+Detecting adapter sequence for read2...
+>Illumina TruSeq Adapter Read 2
+AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT
+
+Read1 before filtering:
+total reads: 20644112
+total bases: 3096616800
+Q20 bases: 3038141433(98.1116%)
+Q30 bases: 2926664885(94.5117%)
+Q40 bases: 0(0%)
+
+Read2 before filtering:
+total reads: 20644112
+total bases: 3096616800
+Q20 bases: 3020860574(97.5536%)
+Q30 bases: 2874590872(92.83%)
+Q40 bases: 0(0%)
+
+Read1 after filtering:
+total reads: 20510108
+total bases: 3062441809
+Q20 bases: 3010199998(98.2941%)
+Q30 bases: 2901730910(94.7522%)
+Q40 bases: 0(0%)
+
+Read2 after filtering:
+total reads: 20510108
+total bases: 3062430860
+Q20 bases: 2994938584(97.7961%)
+Q30 bases: 2852301595(93.1385%)
+Q40 bases: 0(0%)
+
+Filtering result:
+reads passed filter: 41020216
+reads failed due to low quality: 255220
+reads failed due to too many N: 4666
+reads failed due to too short: 8038
+reads failed due to adapter dimer: 84
+reads with adapter trimmed: 932006
+bases trimmed due to adapters: 28431849
+
+Duplication rate: 14.1958%
+
+Insert size peak (evaluated by paired-end reads): 269
+
+JSON report: /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/St_rt_R2_3.fastp.json
+HTML report: /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/St_rt_R2_3.fastp.html
+
+fastp --in1 /mnt/scratch/lemasjoh/S.tragus/01_inputs/raw_fastq/St_rt_R2_3_1.fq.gz --in2 /mnt/scratch/lemasjoh/S.tragus/01_inputs/raw_fastq/St_rt_R2_3_2.fq.gz --out1 /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/St_rt_R2_3_1.trim.fq.gz --out2 /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/St_rt_R2_3_2.trim.fq.gz --detect_adapter_for_pe --qualified_quality_phred 20 --length_required 36 --thread 4 --json /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/St_rt_R2_3.fastp.json --html /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/St_rt_R2_3.fastp.html --report_title St_rt_R2_3 
+fastp v1.3.3, time used: 186 seconds

@@ -1,0 +1,54 @@
+Detecting adapter sequence for read1...
+>Illumina TruSeq Adapter Read 1
+AGATCGGAAGAGCACACGTCTGAACTCCAGTCA
+
+Detecting adapter sequence for read2...
+>Illumina TruSeq Adapter Read 2
+AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT
+
+Read1 before filtering:
+total reads: 25052837
+total bases: 3757925550
+Q20 bases: 3680307651(97.9346%)
+Q30 bases: 3544292062(94.3151%)
+Q40 bases: 0(0%)
+
+Read2 before filtering:
+total reads: 25052837
+total bases: 3757925550
+Q20 bases: 3663081923(97.4762%)
+Q30 bases: 3487660452(92.8081%)
+Q40 bases: 0(0%)
+
+Read1 after filtering:
+total reads: 24890137
+total bases: 3718669404
+Q20 bases: 3648625539(98.1164%)
+Q30 bases: 3516092176(94.5524%)
+Q40 bases: 0(0%)
+
+Read2 after filtering:
+total reads: 24890137
+total bases: 3718645416
+Q20 bases: 3633126325(97.7003%)
+Q30 bases: 3461857869(93.0946%)
+Q40 bases: 0(0%)
+
+Filtering result:
+reads passed filter: 49780274
+reads failed due to low quality: 318280
+reads failed due to too many N: 428
+reads failed due to too short: 6556
+reads failed due to adapter dimer: 136
+reads with adapter trimmed: 1048621
+bases trimmed due to adapters: 29779664
+
+Duplication rate: 12.9591%
+
+Insert size peak (evaluated by paired-end reads): 269
+
+JSON report: /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/Ct_sh_R1_0.fastp.json
+HTML report: /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/Ct_sh_R1_0.fastp.html
+
+fastp --in1 /mnt/scratch/lemasjoh/S.tragus/01_inputs/raw_fastq/Ct_sh_R1_0_1.fq.gz --in2 /mnt/scratch/lemasjoh/S.tragus/01_inputs/raw_fastq/Ct_sh_R1_0_2.fq.gz --out1 /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/Ct_sh_R1_0_1.trim.fq.gz --out2 /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/Ct_sh_R1_0_2.trim.fq.gz --detect_adapter_for_pe --qualified_quality_phred 20 --length_required 36 --thread 4 --json /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/Ct_sh_R1_0.fastp.json --html /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/Ct_sh_R1_0.fastp.html --report_title Ct_sh_R1_0 
+fastp v1.3.3, time used: 227 seconds

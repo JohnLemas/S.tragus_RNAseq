@@ -1,0 +1,36 @@
+[Sun Nov 22 21:35:24 EST 2026] script version 2026-11-22-r1 | genome bp=1263315787 | genomeSAindexNbases=14 | sjdbOverhang=149
+	STAR --runMode genomeGenerate --runThreadN 8 --genomeDir /mnt/scratch/lemasjoh/S.tragus/01_inputs/star_index_SalTr --genomeFastaFiles /mnt/scratch/lemasjoh/S.tragus/01_inputs/SalTr.genome.fa --sjdbGTFfile /mnt/scratch/lemasjoh/S.tragus/01_inputs/SalTr_mRNA.gtf --sjdbFileChrStartEnd /mnt/scratch/lemasjoh/S.tragus/01_inputs/SalTr.introns.sjdb.tsv --sjdbOverhang 149 --genomeSAindexNbases 14 --outFileNamePrefix /mnt/scratch/lemasjoh/S.tragus/01_inputs/star_index_SalTr/
+	STAR version: 2.7.11b   compiled: 2024-04-17T15:35:12-04:00 dev-intel14-k20:/tmp/grosscra/easybuild/easybuild/build/STAR/2.7.11b/GCC-12.3.0/STAR-2.7.11b/source
+Nov 22 21:35:24 ..... started STAR run
+Nov 22 21:35:24 ... starting to generate Genome files
+Nov 22 21:35:41 ..... processing annotations GTF
+Nov 22 21:35:47 ... starting to sort Suffix Array. This may take a long time...
+Nov 22 21:35:52 ... sorting Suffix Array chunks and saving them to disk...
+Nov 22 21:43:43 ... loading chunks from disk, packing SA...
+Nov 22 21:44:25 ... finished generating suffix array
+Nov 22 21:44:25 ... generating Suffix Array index
+Nov 22 21:46:44 ... completed Suffix Array index
+Nov 22 21:46:44 ..... inserting junctions into the genome indices
+Nov 22 21:49:01 ... writing Genome to disk ...
+Nov 22 21:49:02 ... writing Suffix Array to disk ...
+Nov 22 21:49:23 ... writing SAindex to disk
+Nov 22 21:49:24 ..... finished successfully
+--- index files ---
+total 13G
+-rw-r----- 1 lemasjoh Weed_lab 1.3G Nov 22 21:49 Genome
+-rw-r----- 1 lemasjoh Weed_lab 9.3K Nov 22 21:49 Log.out
+-rw-r----- 1 lemasjoh Weed_lab  11G Nov 22 21:49 SA
+-rw-r----- 1 lemasjoh Weed_lab 1.5G Nov 22 21:49 SAindex
+-rw-r----- 1 lemasjoh Weed_lab  170 Nov 22 21:35 chrLength.txt
+-rw-r----- 1 lemasjoh Weed_lab  132 Nov 22 21:35 chrName.txt
+-rw-r----- 1 lemasjoh Weed_lab  302 Nov 22 21:35 chrNameLength.txt
+-rw-r----- 1 lemasjoh Weed_lab  194 Nov 22 21:35 chrStart.txt
+-rw-r----- 1 lemasjoh Weed_lab 7.4M Nov 22 21:35 exonGeTrInfo.tab
+-rw-r----- 1 lemasjoh Weed_lab 3.0M Nov 22 21:35 exonInfo.tab
+-rw-r----- 1 lemasjoh Weed_lab 2.2M Nov 22 21:35 geneInfo.tab
+-rw-r----- 1 lemasjoh Weed_lab 1.1K Nov 22 21:49 genomeParameters.txt
+-rw-r----- 1 lemasjoh Weed_lab 5.1M Nov 22 21:46 sjdbInfo.txt
+-rw-r----- 1 lemasjoh Weed_lab 5.8M Nov 22 21:35 sjdbList.fromGTF.out.tab
+-rw-r----- 1 lemasjoh Weed_lab 4.8M Nov 22 21:46 sjdbList.out.tab
+-rw-r----- 1 lemasjoh Weed_lab 2.9M Nov 22 21:35 transcriptInfo.tab
+[Sun Nov 22 21:49:25 EST 2026] done (script version 2026-11-22-r1)

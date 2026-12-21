@@ -1,0 +1,54 @@
+Detecting adapter sequence for read1...
+>Illumina TruSeq Adapter Read 1
+AGATCGGAAGAGCACACGTCTGAACTCCAGTCA
+
+Detecting adapter sequence for read2...
+>Illumina TruSeq Adapter Read 2
+AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT
+
+Read1 before filtering:
+total reads: 25384953
+total bases: 3807742950
+Q20 bases: 3732385078(98.0209%)
+Q30 bases: 3598628625(94.5082%)
+Q40 bases: 0(0%)
+
+Read2 before filtering:
+total reads: 25384953
+total bases: 3807742950
+Q20 bases: 3711710475(97.478%)
+Q30 bases: 3535589017(92.8526%)
+Q40 bases: 0(0%)
+
+Read1 after filtering:
+total reads: 25202304
+total bases: 3761348144
+Q20 bases: 3694777975(98.2302%)
+Q30 bases: 3564925683(94.7779%)
+Q40 bases: 0(0%)
+
+Read2 after filtering:
+total reads: 25202304
+total bases: 3761355860
+Q20 bases: 3675765965(97.7245%)
+Q30 bases: 3504290921(93.1656%)
+Q40 bases: 0(0%)
+
+Filtering result:
+reads passed filter: 50404608
+reads failed due to low quality: 353812
+reads failed due to too many N: 3526
+reads failed due to too short: 7848
+reads failed due to adapter dimer: 112
+reads with adapter trimmed: 1297283
+bases trimmed due to adapters: 37931732
+
+Duplication rate: 13.5101%
+
+Insert size peak (evaluated by paired-end reads): 269
+
+JSON report: /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/St_sh_R3_24.fastp.json
+HTML report: /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/St_sh_R3_24.fastp.html
+
+fastp --in1 /mnt/scratch/lemasjoh/S.tragus/01_inputs/raw_fastq/St_sh_R3_24_1.fq.gz --in2 /mnt/scratch/lemasjoh/S.tragus/01_inputs/raw_fastq/St_sh_R3_24_2.fq.gz --out1 /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/St_sh_R3_24_1.trim.fq.gz --out2 /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/St_sh_R3_24_2.trim.fq.gz --detect_adapter_for_pe --qualified_quality_phred 20 --length_required 36 --thread 4 --json /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/St_sh_R3_24.fastp.json --html /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/St_sh_R3_24.fastp.html --report_title St_sh_R3_24 
+fastp v1.3.3, time used: 308 seconds

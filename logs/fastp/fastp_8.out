@@ -1,0 +1,5 @@
+[Sun Nov 22 21:16:42 EST 2026] script version 2026-11-22-r1 | task 8 | sample=St_sh_R2_3
+R1: /mnt/scratch/lemasjoh/S.tragus/01_inputs/raw_fastq/St_sh_R2_3_1.fq.gz
+R2: /mnt/scratch/lemasjoh/S.tragus/01_inputs/raw_fastq/St_sh_R2_3_2.fq.gz
+trimmed read pairs: R1=22613240 R2=22613240
+[Sun Nov 22 21:21:31 EST 2026] done St_sh_R2_3 (script version 2026-11-22-r1)

@@ -1,0 +1,54 @@
+Detecting adapter sequence for read1...
+>Illumina TruSeq Adapter Read 1
+AGATCGGAAGAGCACACGTCTGAACTCCAGTCA
+
+Detecting adapter sequence for read2...
+>Illumina TruSeq Adapter Read 2
+AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT
+
+Read1 before filtering:
+total reads: 31066267
+total bases: 4659940050
+Q20 bases: 4565967086(97.9834%)
+Q30 bases: 4400723157(94.4373%)
+Q40 bases: 0(0%)
+
+Read2 before filtering:
+total reads: 31066267
+total bases: 4659940050
+Q20 bases: 4550255159(97.6462%)
+Q30 bases: 4343285268(93.2047%)
+Q40 bases: 0(0%)
+
+Read1 after filtering:
+total reads: 30853771
+total bases: 4595032105
+Q20 bases: 4512981928(98.2144%)
+Q30 bases: 4352940978(94.7315%)
+Q40 bases: 0(0%)
+
+Read2 after filtering:
+total reads: 30853771
+total bases: 4595061654
+Q20 bases: 4497640156(97.8799%)
+Q30 bases: 4296761771(93.5083%)
+Q40 bases: 0(0%)
+
+Filtering result:
+reads passed filter: 61707542
+reads failed due to low quality: 408446
+reads failed due to too many N: 4244
+reads failed due to too short: 12166
+reads failed due to adapter dimer: 136
+reads with adapter trimmed: 2266396
+bases trimmed due to adapters: 65784118
+
+Duplication rate: 16.4681%
+
+Insert size peak (evaluated by paired-end reads): 269
+
+JSON report: /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/St_sh_R2_8.fastp.json
+HTML report: /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/St_sh_R2_8.fastp.html
+
+fastp --in1 /mnt/scratch/lemasjoh/S.tragus/01_inputs/raw_fastq/St_sh_R2_8_1.fq.gz --in2 /mnt/scratch/lemasjoh/S.tragus/01_inputs/raw_fastq/St_sh_R2_8_2.fq.gz --out1 /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/St_sh_R2_8_1.trim.fq.gz --out2 /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/St_sh_R2_8_2.trim.fq.gz --detect_adapter_for_pe --qualified_quality_phred 20 --length_required 36 --thread 4 --json /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/St_sh_R2_8.fastp.json --html /mnt/scratch/lemasjoh/S.tragus/03_outputs/01_fastp/St_sh_R2_8.fastp.html --report_title St_sh_R2_8 
+fastp v1.3.3, time used: 278 seconds
