@@ -2,6 +2,7 @@
 # Project root #
 01_inputs/
 03_outputs/
+archive1/
 .DS_Store
 .Rhistory
 Rplots.pdf

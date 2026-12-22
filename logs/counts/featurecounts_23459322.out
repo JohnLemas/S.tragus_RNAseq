@@ -1,0 +1,647 @@
+[Tue Dec 22 08:28:53 EST 2026] script version 2026-11-22-r1 | strand=0 | threads=8
+BAMs: 36
+gene IDs differing between SAF and mRNA GTF: 0
+[Tue Dec 22 08:28:54 EST 2026] run 1/2: unique
+
+        ==========     _____ _    _ ____  _____  ______          _____  
+        =====         / ____| |  | |  _ \|  __ \|  ____|   /\   |  __ \ 
+          =====      | (___ | |  | | |_) | |__) | |__     /  \  | |  | |
+            ====      \___ \| |  | |  _ <|  _  /|  __|   / /\ \ | |  | |
+              ====    ____) | |__| | |_) | | \ \| |____ / ____ \| |__| |
+        ==========   |_____/ \____/|____/|_|  \_\______/_/    \_\_____/
+	  v2.0.6
+
+//========================== featureCounts setting ===========================\\
+||                                                                            ||
+||             Input files : 36 BAM files                                     ||
+||                                                                            ||
+||                           Ct_sh_R1_0.Aligned.sortedByCoord.out.bam         ||
+||                           Ct_sh_R2_0.Aligned.sortedByCoord.out.bam         ||
+||                           Ct_sh_R3_0.Aligned.sortedByCoord.out.bam         ||
+||                           Ct_rt_R1_0.Aligned.sortedByCoord.out.bam         ||
+||                           Ct_rt_R2_0.Aligned.sortedByCoord.out.bam         ||
+||                           Ct_rt_R3_0.Aligned.sortedByCoord.out.bam         ||
+||                           St_sh_R1_3.Aligned.sortedByCoord.out.bam         ||
+||                           St_sh_R2_3.Aligned.sortedByCoord.out.bam         ||
+||                           St_sh_R3_3.Aligned.sortedByCoord.out.bam         ||
+||                           St_rt_R1_3.Aligned.sortedByCoord.out.bam         ||
+||                           St_rt_R2_3.Aligned.sortedByCoord.out.bam         ||
+||                           St_rt_R3_3.Aligned.sortedByCoord.out.bam         ||
+||                           Cd_sh_R1_6.Aligned.sortedByCoord.out.bam         ||
+||                           Cd_sh_R2_6.Aligned.sortedByCoord.out.bam         ||
+||                           Cd_sh_R3_6.Aligned.sortedByCoord.out.bam         ||
+||                           Cd_rt_R1_6.Aligned.sortedByCoord.out.bam         ||
+||                           Cd_rt_R2_6.Aligned.sortedByCoord.out.bam         ||
+||                           Cd_rt_R3_6.Aligned.sortedByCoord.out.bam         ||
+||                           St_sh_R1_8.Aligned.sortedByCoord.out.bam         ||
+||                           St_sh_R2_8.Aligned.sortedByCoord.out.bam         ||
+||                           St_sh_R3_8.Aligned.sortedByCoord.out.bam         ||
+||                           St_rt_R1_8.Aligned.sortedByCoord.out.bam         ||
+||                           St_rt_R2_8.Aligned.sortedByCoord.out.bam         ||
+||                           St_rt_R3_8.Aligned.sortedByCoord.out.bam         ||
+||                           Cd_sh_R1_24.Aligned.sortedByCoord.out.bam        ||
+||                           Cd_sh_R2_24.Aligned.sortedByCoord.out.bam        ||
+||                           Cd_sh_R3_24.Aligned.sortedByCoord.out.bam        ||
+||                           Cd_rt_R1_24.Aligned.sortedByCoord.out.bam        ||
+||                           Cd_rt_R2_24.Aligned.sortedByCoord.out.bam        ||
+||                           Cd_rt_R3_24.Aligned.sortedByCoord.out.bam        ||
+||                           St_sh_R1_24.Aligned.sortedByCoord.out.bam        ||
+||                           St_sh_R2_24.Aligned.sortedByCoord.out.bam        ||
+||                           St_sh_R3_24.Aligned.sortedByCoord.out.bam        ||
+||                           St_rt_R1_24.Aligned.sortedByCoord.out.bam        ||
+||                           St_rt_R2_24.Aligned.sortedByCoord.out.bam        ||
+||                           St_rt_R3_24.Aligned.sortedByCoord.out.bam        ||
+||                                                                            ||
+||             Output file : SalTr.counts_unique.raw.txt                      ||
+||                 Summary : SalTr.counts_unique.raw.txt.summary              ||
+||              Paired-end : yes                                              ||
+||        Count read pairs : yes                                              ||
+||              Annotation : SalTr_mRNA_exons.saf (SAF)                       ||
+||      Dir for temp files : /mnt/scratch/lemasjoh/S.tragus/03_outputs/03 ... ||
+||                                                                            ||
+||                 Threads : 8                                                ||
+||                   Level : meta-feature level                               ||
+||      Multimapping reads : not counted                                      ||
+|| Multi-overlapping reads : not counted                                      ||
+||   Min overlapping bases : 1                                                ||
+||                                                                            ||
+\\============================================================================//
+
+//================================= Running ==================================\\
+||                                                                            ||
+|| Load annotation file SalTr_mRNA_exons.saf ...                              ||
+||    Features : 257602                                                       ||
+||    Meta-features : 48140                                                   ||
+||    Chromosomes/contigs : 19                                                ||
+||                                                                            ||
+|| Process BAM file Ct_sh_R1_0.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 29096792                                             ||
+||    Successfully assigned alignments : 19961553 (68.6%)                     ||
+||    Running time : 0.29 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Ct_sh_R2_0.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 37703397                                             ||
+||    Successfully assigned alignments : 24500864 (65.0%)                     ||
+||    Running time : 0.50 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Ct_sh_R3_0.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 23381250                                             ||
+||    Successfully assigned alignments : 16195774 (69.3%)                     ||
+||    Running time : 0.21 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Ct_rt_R1_0.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 27827075                                             ||
+||    Successfully assigned alignments : 20379396 (73.2%)                     ||
+||    Running time : 0.20 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Ct_rt_R2_0.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 27157180                                             ||
+||    Successfully assigned alignments : 19595684 (72.2%)                     ||
+||    Running time : 0.20 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Ct_rt_R3_0.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 23527114                                             ||
+||    Successfully assigned alignments : 17254814 (73.3%)                     ||
+||    Running time : 0.17 minutes                                             ||
+||                                                                            ||
+|| Process BAM file St_sh_R1_3.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 27091620                                             ||
+||    Successfully assigned alignments : 19350373 (71.4%)                     ||
+||    Running time : 0.23 minutes                                             ||
+||                                                                            ||
+|| Process BAM file St_sh_R2_3.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 26146039                                             ||
+||    Successfully assigned alignments : 18304832 (70.0%)                     ||
+||    Running time : 0.26 minutes                                             ||
+||                                                                            ||
+|| Process BAM file St_sh_R3_3.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 23739497                                             ||
+||    Successfully assigned alignments : 17860990 (75.2%)                     ||
+||    Running time : 0.17 minutes                                             ||
+||                                                                            ||
+|| Process BAM file St_rt_R1_3.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 40358189                                             ||
+||    Successfully assigned alignments : 29511646 (73.1%)                     ||
+||    Running time : 0.29 minutes                                             ||
+||                                                                            ||
+|| Process BAM file St_rt_R2_3.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 20288641                                             ||
+||    Successfully assigned alignments : 15619972 (77.0%)                     ||
+||    Running time : 0.13 minutes                                             ||
+||                                                                            ||
+|| Process BAM file St_rt_R3_3.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 21621598                                             ||
+||    Successfully assigned alignments : 16592911 (76.7%)                     ||
+||    Running time : 0.14 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Cd_sh_R1_6.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 59608815                                             ||
+||    Successfully assigned alignments : 31942668 (53.6%)                     ||
+||    Running time : 1.73 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Cd_sh_R2_6.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 35190445                                             ||
+||    Successfully assigned alignments : 27283776 (77.5%)                     ||
+||    Running time : 0.26 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Cd_sh_R3_6.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 33116176                                             ||
+||    Successfully assigned alignments : 23223564 (70.1%)                     ||
+||    Running time : 0.32 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Cd_rt_R1_6.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 23071384                                             ||
+||    Successfully assigned alignments : 17001002 (73.7%)                     ||
+||    Running time : 0.16 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Cd_rt_R2_6.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 24953074                                             ||
+||    Successfully assigned alignments : 18041414 (72.3%)                     ||
+||    Running time : 0.19 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Cd_rt_R3_6.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 20757693                                             ||
+||    Successfully assigned alignments : 15619564 (75.2%)                     ||
+||    Running time : 0.14 minutes                                             ||
+||                                                                            ||
+|| Process BAM file St_sh_R1_8.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 27057367                                             ||
+||    Successfully assigned alignments : 18277530 (67.6%)                     ||
+||    Running time : 0.28 minutes                                             ||
+||                                                                            ||
+|| Process BAM file St_sh_R2_8.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 36050665                                             ||
+||    Successfully assigned alignments : 24481584 (67.9%)                     ||
+||    Running time : 0.36 minutes                                             ||
+||                                                                            ||
+|| Process BAM file St_sh_R3_8.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 30587041                                             ||
+||    Successfully assigned alignments : 20903055 (68.3%)                     ||
+||    Running time : 0.29 minutes                                             ||
+||                                                                            ||
+|| Process BAM file St_rt_R1_8.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 34313624                                             ||
+||    Successfully assigned alignments : 24741417 (72.1%)                     ||
+||    Running time : 0.27 minutes                                             ||
+||                                                                            ||
+|| Process BAM file St_rt_R2_8.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 35853850                                             ||
+||    Successfully assigned alignments : 25952404 (72.4%)                     ||
+||    Running time : 0.27 minutes                                             ||
+||                                                                            ||
+|| Process BAM file St_rt_R3_8.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 26077969                                             ||
+||    Successfully assigned alignments : 19084465 (73.2%)                     ||
+||    Running time : 0.18 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Cd_sh_R1_24.Aligned.sortedByCoord.out.bam...              ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 31771598                                             ||
+||    Successfully assigned alignments : 22869567 (72.0%)                     ||
+||    Running time : 0.29 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Cd_sh_R2_24.Aligned.sortedByCoord.out.bam...              ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 55449039                                             ||
+||    Successfully assigned alignments : 37889679 (68.3%)                     ||
+||    Running time : 0.67 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Cd_sh_R3_24.Aligned.sortedByCoord.out.bam...              ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 35402703                                             ||
+||    Successfully assigned alignments : 26100268 (73.7%)                     ||
+||    Running time : 0.28 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Cd_rt_R1_24.Aligned.sortedByCoord.out.bam...              ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 25418986                                             ||
+||    Successfully assigned alignments : 18014748 (70.9%)                     ||
+||    Running time : 0.19 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Cd_rt_R2_24.Aligned.sortedByCoord.out.bam...              ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 29581774                                             ||
+||    Successfully assigned alignments : 21668189 (73.2%)                     ||
+||    Running time : 0.21 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Cd_rt_R3_24.Aligned.sortedByCoord.out.bam...              ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 35156467                                             ||
+||    Successfully assigned alignments : 25631736 (72.9%)                     ||
+||    Running time : 0.25 minutes                                             ||
+||                                                                            ||
+|| Process BAM file St_sh_R1_24.Aligned.sortedByCoord.out.bam...              ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 44684629                                             ||
+||    Successfully assigned alignments : 31214136 (69.9%)                     ||
+||    Running time : 0.47 minutes                                             ||
+||                                                                            ||
+|| Process BAM file St_sh_R2_24.Aligned.sortedByCoord.out.bam...              ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 44517995                                             ||
+||    Successfully assigned alignments : 31215424 (70.1%)                     ||
+||    Running time : 0.45 minutes                                             ||
+||                                                                            ||
+|| Process BAM file St_sh_R3_24.Aligned.sortedByCoord.out.bam...              ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 27867476                                             ||
+||    Successfully assigned alignments : 20150116 (72.3%)                     ||
+||    Running time : 0.24 minutes                                             ||
+||                                                                            ||
+|| Process BAM file St_rt_R1_24.Aligned.sortedByCoord.out.bam...              ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 43534037                                             ||
+||    Successfully assigned alignments : 31080810 (71.4%)                     ||
+||    Running time : 0.37 minutes                                             ||
+||                                                                            ||
+|| Process BAM file St_rt_R2_24.Aligned.sortedByCoord.out.bam...              ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 35725066                                             ||
+||    Successfully assigned alignments : 25854743 (72.4%)                     ||
+||    Running time : 0.28 minutes                                             ||
+||                                                                            ||
+|| Process BAM file St_rt_R3_24.Aligned.sortedByCoord.out.bam...              ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 31313306                                             ||
+||    Successfully assigned alignments : 23063578 (73.7%)                     ||
+||    Running time : 0.22 minutes                                             ||
+||                                                                            ||
+|| Write the final count table.                                               ||
+|| Write the read assignment summary.                                         ||
+||                                                                            ||
+|| Summary of counting results can be found in file "/mnt/scratch/lemasjoh/S  ||
+|| .tragus/03_outputs/03_featurecounts/SalTr.counts_unique.raw.txt.summary"   ||
+||                                                                            ||
+\\============================================================================//
+
+[Tue Dec 22 08:40:13 EST 2026] run 2/2: multimapping (-M --fraction)
+
+        ==========     _____ _    _ ____  _____  ______          _____  
+        =====         / ____| |  | |  _ \|  __ \|  ____|   /\   |  __ \ 
+          =====      | (___ | |  | | |_) | |__) | |__     /  \  | |  | |
+            ====      \___ \| |  | |  _ <|  _  /|  __|   / /\ \ | |  | |
+              ====    ____) | |__| | |_) | | \ \| |____ / ____ \| |__| |
+        ==========   |_____/ \____/|____/|_|  \_\______/_/    \_\_____/
+	  v2.0.6
+
+//========================== featureCounts setting ===========================\\
+||                                                                            ||
+||             Input files : 36 BAM files                                     ||
+||                                                                            ||
+||                           Ct_sh_R1_0.Aligned.sortedByCoord.out.bam         ||
+||                           Ct_sh_R2_0.Aligned.sortedByCoord.out.bam         ||
+||                           Ct_sh_R3_0.Aligned.sortedByCoord.out.bam         ||
+||                           Ct_rt_R1_0.Aligned.sortedByCoord.out.bam         ||
+||                           Ct_rt_R2_0.Aligned.sortedByCoord.out.bam         ||
+||                           Ct_rt_R3_0.Aligned.sortedByCoord.out.bam         ||
+||                           St_sh_R1_3.Aligned.sortedByCoord.out.bam         ||
+||                           St_sh_R2_3.Aligned.sortedByCoord.out.bam         ||
+||                           St_sh_R3_3.Aligned.sortedByCoord.out.bam         ||
+||                           St_rt_R1_3.Aligned.sortedByCoord.out.bam         ||
+||                           St_rt_R2_3.Aligned.sortedByCoord.out.bam         ||
+||                           St_rt_R3_3.Aligned.sortedByCoord.out.bam         ||
+||                           Cd_sh_R1_6.Aligned.sortedByCoord.out.bam         ||
+||                           Cd_sh_R2_6.Aligned.sortedByCoord.out.bam         ||
+||                           Cd_sh_R3_6.Aligned.sortedByCoord.out.bam         ||
+||                           Cd_rt_R1_6.Aligned.sortedByCoord.out.bam         ||
+||                           Cd_rt_R2_6.Aligned.sortedByCoord.out.bam         ||
+||                           Cd_rt_R3_6.Aligned.sortedByCoord.out.bam         ||
+||                           St_sh_R1_8.Aligned.sortedByCoord.out.bam         ||
+||                           St_sh_R2_8.Aligned.sortedByCoord.out.bam         ||
+||                           St_sh_R3_8.Aligned.sortedByCoord.out.bam         ||
+||                           St_rt_R1_8.Aligned.sortedByCoord.out.bam         ||
+||                           St_rt_R2_8.Aligned.sortedByCoord.out.bam         ||
+||                           St_rt_R3_8.Aligned.sortedByCoord.out.bam         ||
+||                           Cd_sh_R1_24.Aligned.sortedByCoord.out.bam        ||
+||                           Cd_sh_R2_24.Aligned.sortedByCoord.out.bam        ||
+||                           Cd_sh_R3_24.Aligned.sortedByCoord.out.bam        ||
+||                           Cd_rt_R1_24.Aligned.sortedByCoord.out.bam        ||
+||                           Cd_rt_R2_24.Aligned.sortedByCoord.out.bam        ||
+||                           Cd_rt_R3_24.Aligned.sortedByCoord.out.bam        ||
+||                           St_sh_R1_24.Aligned.sortedByCoord.out.bam        ||
+||                           St_sh_R2_24.Aligned.sortedByCoord.out.bam        ||
+||                           St_sh_R3_24.Aligned.sortedByCoord.out.bam        ||
+||                           St_rt_R1_24.Aligned.sortedByCoord.out.bam        ||
+||                           St_rt_R2_24.Aligned.sortedByCoord.out.bam        ||
+||                           St_rt_R3_24.Aligned.sortedByCoord.out.bam        ||
+||                                                                            ||
+||             Output file : SalTr.counts_multi_fraction.raw.txt              ||
+||                 Summary : SalTr.counts_multi_fraction.raw.txt.summary      ||
+||              Paired-end : yes                                              ||
+||        Count read pairs : yes                                              ||
+||              Annotation : SalTr_mRNA_exons.saf (SAF)                       ||
+||      Dir for temp files : /mnt/scratch/lemasjoh/S.tragus/03_outputs/03 ... ||
+||                                                                            ||
+||                 Threads : 8                                                ||
+||                   Level : meta-feature level                               ||
+||      Multimapping reads : counted (fractional)                             ||
+|| Multi-overlapping reads : not counted                                      ||
+||   Min overlapping bases : 1                                                ||
+||                                                                            ||
+\\============================================================================//
+
+//================================= Running ==================================\\
+||                                                                            ||
+|| Load annotation file SalTr_mRNA_exons.saf ...                              ||
+||    Features : 257602                                                       ||
+||    Meta-features : 48140                                                   ||
+||    Chromosomes/contigs : 19                                                ||
+||                                                                            ||
+|| Process BAM file Ct_sh_R1_0.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 29096792                                             ||
+||    Successfully assigned alignments : 25370732 (87.2%)                     ||
+||    Running time : 0.30 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Ct_sh_R2_0.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 37703397                                             ||
+||    Successfully assigned alignments : 32121949 (85.2%)                     ||
+||    Running time : 0.51 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Ct_sh_R3_0.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 23381250                                             ||
+||    Successfully assigned alignments : 20641013 (88.3%)                     ||
+||    Running time : 0.22 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Ct_rt_R1_0.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 27827075                                             ||
+||    Successfully assigned alignments : 24445866 (87.8%)                     ||
+||    Running time : 0.20 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Ct_rt_R2_0.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 27157180                                             ||
+||    Successfully assigned alignments : 23800180 (87.6%)                     ||
+||    Running time : 0.20 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Ct_rt_R3_0.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 23527114                                             ||
+||    Successfully assigned alignments : 20841494 (88.6%)                     ||
+||    Running time : 0.17 minutes                                             ||
+||                                                                            ||
+|| Process BAM file St_sh_R1_3.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 27091620                                             ||
+||    Successfully assigned alignments : 23944933 (88.4%)                     ||
+||    Running time : 0.23 minutes                                             ||
+||                                                                            ||
+|| Process BAM file St_sh_R2_3.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 26146039                                             ||
+||    Successfully assigned alignments : 22812985 (87.3%)                     ||
+||    Running time : 0.27 minutes                                             ||
+||                                                                            ||
+|| Process BAM file St_sh_R3_3.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 23739497                                             ||
+||    Successfully assigned alignments : 21223904 (89.4%)                     ||
+||    Running time : 0.18 minutes                                             ||
+||                                                                            ||
+|| Process BAM file St_rt_R1_3.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 40358189                                             ||
+||    Successfully assigned alignments : 35423365 (87.8%)                     ||
+||    Running time : 0.30 minutes                                             ||
+||                                                                            ||
+|| Process BAM file St_rt_R2_3.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 20288641                                             ||
+||    Successfully assigned alignments : 17970286 (88.6%)                     ||
+||    Running time : 0.14 minutes                                             ||
+||                                                                            ||
+|| Process BAM file St_rt_R3_3.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 21621598                                             ||
+||    Successfully assigned alignments : 19294358 (89.2%)                     ||
+||    Running time : 0.15 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Cd_sh_R1_6.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 59608815                                             ||
+||    Successfully assigned alignments : 48938525 (82.1%)                     ||
+||    Running time : 1.79 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Cd_sh_R2_6.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 35190445                                             ||
+||    Successfully assigned alignments : 31675156 (90.0%)                     ||
+||    Running time : 0.26 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Cd_sh_R3_6.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 33116176                                             ||
+||    Successfully assigned alignments : 29024965 (87.6%)                     ||
+||    Running time : 0.33 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Cd_rt_R1_6.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 23071384                                             ||
+||    Successfully assigned alignments : 20226506 (87.7%)                     ||
+||    Running time : 0.17 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Cd_rt_R2_6.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 24953074                                             ||
+||    Successfully assigned alignments : 22104593 (88.6%)                     ||
+||    Running time : 0.19 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Cd_rt_R3_6.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 20757693                                             ||
+||    Successfully assigned alignments : 18386650 (88.6%)                     ||
+||    Running time : 0.15 minutes                                             ||
+||                                                                            ||
+|| Process BAM file St_sh_R1_8.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 27057367                                             ||
+||    Successfully assigned alignments : 23309578 (86.1%)                     ||
+||    Running time : 0.29 minutes                                             ||
+||                                                                            ||
+|| Process BAM file St_sh_R2_8.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 36050665                                             ||
+||    Successfully assigned alignments : 31570013 (87.6%)                     ||
+||    Running time : 0.38 minutes                                             ||
+||                                                                            ||
+|| Process BAM file St_sh_R3_8.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 30587041                                             ||
+||    Successfully assigned alignments : 26695458 (87.3%)                     ||
+||    Running time : 0.30 minutes                                             ||
+||                                                                            ||
+|| Process BAM file St_rt_R1_8.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 34313624                                             ||
+||    Successfully assigned alignments : 30360592 (88.5%)                     ||
+||    Running time : 0.30 minutes                                             ||
+||                                                                            ||
+|| Process BAM file St_rt_R2_8.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 35853850                                             ||
+||    Successfully assigned alignments : 31589784 (88.1%)                     ||
+||    Running time : 0.29 minutes                                             ||
+||                                                                            ||
+|| Process BAM file St_rt_R3_8.Aligned.sortedByCoord.out.bam...               ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 26077969                                             ||
+||    Successfully assigned alignments : 22970880 (88.1%)                     ||
+||    Running time : 0.19 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Cd_sh_R1_24.Aligned.sortedByCoord.out.bam...              ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 31771598                                             ||
+||    Successfully assigned alignments : 28011972 (88.2%)                     ||
+||    Running time : 0.30 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Cd_sh_R2_24.Aligned.sortedByCoord.out.bam...              ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 55449039                                             ||
+||    Successfully assigned alignments : 48295380 (87.1%)                     ||
+||    Running time : 0.76 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Cd_sh_R3_24.Aligned.sortedByCoord.out.bam...              ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 35402703                                             ||
+||    Successfully assigned alignments : 31489639 (88.9%)                     ||
+||    Running time : 0.30 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Cd_rt_R1_24.Aligned.sortedByCoord.out.bam...              ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 25418986                                             ||
+||    Successfully assigned alignments : 22237882 (87.5%)                     ||
+||    Running time : 0.20 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Cd_rt_R2_24.Aligned.sortedByCoord.out.bam...              ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 29581774                                             ||
+||    Successfully assigned alignments : 26220506 (88.6%)                     ||
+||    Running time : 0.22 minutes                                             ||
+||                                                                            ||
+|| Process BAM file Cd_rt_R3_24.Aligned.sortedByCoord.out.bam...              ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 35156467                                             ||
+||    Successfully assigned alignments : 30732137 (87.4%)                     ||
+||    Running time : 0.26 minutes                                             ||
+||                                                                            ||
+|| Process BAM file St_sh_R1_24.Aligned.sortedByCoord.out.bam...              ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 44684629                                             ||
+||    Successfully assigned alignments : 39267778 (87.9%)                     ||
+||    Running time : 0.49 minutes                                             ||
+||                                                                            ||
+|| Process BAM file St_sh_R2_24.Aligned.sortedByCoord.out.bam...              ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 44517995                                             ||
+||    Successfully assigned alignments : 38760957 (87.1%)                     ||
+||    Running time : 0.46 minutes                                             ||
+||                                                                            ||
+|| Process BAM file St_sh_R3_24.Aligned.sortedByCoord.out.bam...              ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 27867476                                             ||
+||    Successfully assigned alignments : 24626443 (88.4%)                     ||
+||    Running time : 0.24 minutes                                             ||
+||                                                                            ||
+|| Process BAM file St_rt_R1_24.Aligned.sortedByCoord.out.bam...              ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 43534037                                             ||
+||    Successfully assigned alignments : 38486834 (88.4%)                     ||
+||    Running time : 0.40 minutes                                             ||
+||                                                                            ||
+|| Process BAM file St_rt_R2_24.Aligned.sortedByCoord.out.bam...              ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 35725066                                             ||
+||    Successfully assigned alignments : 31502925 (88.2%)                     ||
+||    Running time : 0.29 minutes                                             ||
+||                                                                            ||
+|| Process BAM file St_rt_R3_24.Aligned.sortedByCoord.out.bam...              ||
+||    Paired-end reads are included.                                          ||
+||    Total alignments : 31313306                                             ||
+||    Successfully assigned alignments : 27778819 (88.7%)                     ||
+||    Running time : 0.23 minutes                                             ||
+||                                                                            ||
+|| Write the final count table.                                               ||
+|| Write the read assignment summary.                                         ||
+||                                                                            ||
+|| Summary of counting results can be found in file "/mnt/scratch/lemasjoh/S  ||
+|| .tragus/03_outputs/03_featurecounts/SalTr.counts_multi_fraction.raw.txt.s  ||
+|| ummary"                                                                    ||
+||                                                                            ||
+\\============================================================================//
+
+--- genes counted ---
+SalTr.counts_unique.txt: 48140 genes x 36 samples
+SalTr.counts_multi_fraction.txt: 48140 genes x 36 samples
+--- assigned read pairs per sample (unique | multi) ---
+Ct_sh_R1_0	19961553	25370732
+Ct_sh_R2_0	24500864	32121949
+Ct_sh_R3_0	16195774	20641013
+Ct_rt_R1_0	20379396	24445866
+Ct_rt_R2_0	19595684	23800180
+Ct_rt_R3_0	17254814	20841494
+St_sh_R1_3	19350373	23944933
+St_sh_R2_3	18304832	22812985
+St_sh_R3_3	17860990	21223904
+St_rt_R1_3	29511646	35423365
+St_rt_R2_3	15619972	17970286
+St_rt_R3_3	16592911	19294358
+Cd_sh_R1_6	31942668	48938525
+Cd_sh_R2_6	27283776	31675156
+Cd_sh_R3_6	23223564	29024965
+Cd_rt_R1_6	17001002	20226506
+Cd_rt_R2_6	18041414	22104593
+Cd_rt_R3_6	15619564	18386650
+St_sh_R1_8	18277530	23309578
+St_sh_R2_8	24481584	31570013
+St_sh_R3_8	20903055	26695458
+St_rt_R1_8	24741417	30360592
+St_rt_R2_8	25952404	31589784
+St_rt_R3_8	19084465	22970880
+Cd_sh_R1_24	22869567	28011972
+Cd_sh_R2_24	37889679	48295380
+Cd_sh_R3_24	26100268	31489639
+Cd_rt_R1_24	18014748	22237882
+Cd_rt_R2_24	21668189	26220506
+Cd_rt_R3_24	25631736	30732137
+St_sh_R1_24	31214136	39267778
+St_sh_R2_24	31215424	38760957
+St_sh_R3_24	20150116	24626443
+St_rt_R1_24	31080810	38486834
+St_rt_R2_24	25854743	31502925
+St_rt_R3_24	23063578	27778819
+--- deliverables in /mnt/scratch/lemasjoh/S.tragus/03_outputs/03_featurecounts ---
+total 25M
+-rw-r----- 1 lemasjoh Weed_lab  14M Dec 22 08:51 SalTr.counts_multi_fraction.raw.txt
+-rw-r----- 1 lemasjoh Weed_lab 5.2K Dec 22 08:51 SalTr.counts_multi_fraction.raw.txt.summary
+-rw-r----- 1 lemasjoh Weed_lab  14M Dec 22 08:51 SalTr.counts_multi_fraction.txt
+-rw-r----- 1 lemasjoh Weed_lab  13M Dec 22 08:40 SalTr.counts_unique.raw.txt
+-rw-r----- 1 lemasjoh Weed_lab 5.4K Dec 22 08:40 SalTr.counts_unique.raw.txt.summary
+-rw-r----- 1 lemasjoh Weed_lab  13M Dec 22 08:40 SalTr.counts_unique.txt
+[Tue Dec 22 08:51:59 EST 2026] done (script version 2026-11-22-r1)

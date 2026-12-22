@@ -4,7 +4,6 @@
 #SBATCH --mem=16G
 #SBATCH --time=02:00:00
 #SBATCH --output=/mnt/scratch/lemasjoh/S.tragus/logs/%x_%j.out
-#SBATCH --error=/mnt/scratch/lemasjoh/S.tragus/logs/%x_%j.err
 
 # Prepare a genome + annotation for standard Illumina paired-end RNA-seq (STAR + featureCounts):
 #   (a) cleaned assembly FASTA
@@ -20,7 +19,7 @@ SCRIPT_VERSION="2026-11-22-r1"
 # ---------------- user settings ----------------
 BASE=/mnt/scratch/lemasjoh/S.tragus
 FASTA_IN=$BASE/01_inputs/Salsola_tragus.reference_v01.fasta
-GFF_IN=$BASE/01_inputs/SalTr_v01.0.gff
+GFF_IN=$BASE/01_inputs/SalTr_v2.0_inc_ncRNA.gff3
 SPEC=SalTr
 CHR_REGEX='^Chr0[0-9][A|B]+$'     # seqids matching this are chromosomes; everything else is a scaffold
 KEEP_SCAFFOLDS=yes          # yes/no: keep scaffolds in assembly + annotation (yes = reads on them still align/count)

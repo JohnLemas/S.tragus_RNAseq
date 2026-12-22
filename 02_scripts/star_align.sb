@@ -4,8 +4,7 @@
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=48G
 #SBATCH --time=04:00:00
-#SBATCH --output=/mnt/scratch/lemasjoh/S.tragus/logs/%x_%A_%a.out
-#SBATCH --error=/mnt/scratch/lemasjoh/S.tragus/logs/%x_%A_%a.err
+#SBATCH --output=/mnt/scratch/lemasjoh/S.tragus/logs/star/%x_%a.out
 
 # Align fastp-trimmed paired-end reads with STAR, one array task per row of the metadata file.
 # Needs the index from star_index.sb. Output: coordinate-sorted, indexed BAM per sample.

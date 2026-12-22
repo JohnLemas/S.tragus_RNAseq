@@ -3,8 +3,7 @@
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
 #SBATCH --time=04:00:00
-#SBATCH --output=/mnt/scratch/lemasjoh/S.tragus/logs/%x_%j.out
-#SBATCH --error=/mnt/scratch/lemasjoh/S.tragus/logs/%x_%j.err
+#SBATCH --output=/mnt/scratch/lemasjoh/S.tragus/logs/star/%x_%j.out
 
 # Build the STAR genome index once, using the prep outputs:
 #   genome FASTA + mRNA GTF (--sjdbGTFfile) + intron junction list (--sjdbFileChrStartEnd)
